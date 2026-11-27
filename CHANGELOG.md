@@ -1,5 +1,10 @@
 # Changes
 
+## 0.2.1
+
+- Added a day-by-day loading rack to the conveyor example. Compare production, pickup and occupied positions, including arrivals that need another location before a truck can free space.
+- Added a stock-balance exercise, keyboard and reduced-motion phone checks, and tests for each day’s crate count.
+
 ## 0.2.0
 
 - Added a synthetic, dimensional centrifugal pump with construction views, part inspection, and a keyboard path.

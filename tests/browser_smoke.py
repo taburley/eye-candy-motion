@@ -87,7 +87,7 @@ def conveyor(page, origin, out, name):
     expect(summary).to_have_text("Signal stale · last reading 1 m/s")
     expect(page.locator("#evidence")).to_contain_text("Observation at 15 s")
     assert not tread.evaluate("e=>e.getAnimations().length")
-    page.locator("summary").press("Enter")
+    page.get_by_text("Read the observation table", exact=True).press("Enter")
     expect(page.locator("#rows tr").last).to_have_text("30No new sample")
     # Only actual time points are drawn. A gap cannot be bridged by a trend line.
     expect(page.locator("#trend circle")).to_have_count(4)
@@ -118,6 +118,26 @@ def conveyor(page, origin, out, name):
     width_ok(page)
     readable(page,"h1,h2,label,summary,th,td,button,#evidence,#summary")
     screenshot(page,out,name+"-conveyor")
+    page.goto(origin + ASSET + "conveyor.html#transfer-stock")
+    expect(page.locator("#transfer-stock")).to_have_attribute("open","")
+    occupied = page.locator("#loading-rack .occupied")
+    expect(occupied).to_have_count(42)
+    expect(page.locator("#loading-rack .empty")).to_have_count(6)
+    expect(page.locator("#rack-period")).to_contain_text("14 shipped · 42 in rack")
+    page.locator("#pickup-plan").select_option("missed")
+    day = page.get_by_role("slider",name=re.compile("Closing stock"))
+    day.press("Home")
+    for _ in range(2):
+        day.press("ArrowRight")
+    expect(occupied).to_have_count(8)
+    day.press("ArrowRight")
+    expect(occupied).to_have_count(4)
+    expect(page.locator("#rack-day")).to_contain_text("4 needed other storage")
+    expect(day).to_be_focused()
+    width_ok(page)
+    readable(page, "#transfer-stock label,#rack-date,#rack-period,#rack-count,#rack-day")
+    if out:
+        page.locator("#transfer-stock").screenshot(path=str(out / (name+"-rack.png")),animations="disabled")
 
 
 def pump(page, origin, out, name):

@@ -9,7 +9,7 @@ A Codex skill for building cinematic interfaces whose geometry, motion and reado
 | Try it | What to inspect |
 | --- | --- |
 | [Centrifugal pump](https://taburley.github.io/eye-candy-motion/skills/eye-candy-motion/assets/pump-cutaway/) | Switch from cutaway to exploded, select the impeller and orbit the assembly. Change the drive observation to stale. Inspect the last reading and the stationary rotor. |
-| [Conveyor signal lab](https://taburley.github.io/eye-candy-motion/skills/eye-candy-motion/assets/conveyor.html) | Compare a stopped belt, a lost sensor and a speed above the display range. Read the observation table to check what the trend actually draws. |
+| [Conveyor signal lab](https://taburley.github.io/eye-candy-motion/skills/eye-candy-motion/assets/conveyor.html) | Compare a stopped belt, a lost sensor and a speed above the display range. Read the observation table to check what the trend draws. Then [inspect a loading rack](https://taburley.github.io/eye-candy-motion/skills/eye-candy-motion/assets/conveyor.html#transfer-stock) where the carrier can fall behind even with space to spare. |
 
 Both examples use synthetic observations and serve their assets locally. The pump is an illustrative dimensional assembly. Its slowed rotor shows feedback state. Hydraulic performance and manufacturer dimensions are outside the example’s scope.
 

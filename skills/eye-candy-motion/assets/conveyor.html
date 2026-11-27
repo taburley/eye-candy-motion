@@ -13,6 +13,17 @@ select,button{font:inherit;color:var(--ink);background:var(--panel);border:1px s
 #tread{stroke-dasharray:4 12}.rig{background:#14242e;border-radius:.65rem}figcaption{padding:.35rem .2rem}#trend{background:var(--panel);border:1px solid var(--line);border-radius:.6rem}#evidence{display:inline-block;margin-top:.15rem}#summary{font-size:1.2rem}#tread.moving{animation:convey var(--step) linear infinite}@keyframes convey{to{stroke-dashoffset:-16}}
 @media(prefers-reduced-motion:reduce){#tread.moving{animation:none}}
 #summary{font-weight:650}td,th{text-align:left;padding:.35rem .7rem;border-bottom:1px solid var(--line)}details summary{cursor:pointer}
+#transfer-stock{margin:1.4rem 0;padding:1rem 0;border-top:1px solid var(--line)}
+#transfer-stock>summary{font-weight:650;padding:.6rem 0}
+#transfer-stock label{display:block}#pickup-day{width:min(100%,20rem);min-height:44px;accent-color:var(--accent)}
+#transfer-stock figure{margin:.5rem 0 1rem;padding:1rem;background:var(--panel)}
+.rack-face{display:grid;grid-template-columns:minmax(0,1fr) minmax(5rem,.42fr);gap:1rem;align-items:end}
+#loading-rack{max-height:12rem;background:var(--paper);border-bottom:3px solid var(--ink)}
+#loading-rack .occupied{fill:var(--accent)}#loading-rack .empty{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:4 3}
+#loading-rack .lid{fill:#67a8a1}#loading-rack .side{fill:#194a49}
+#loading-rack .tape{fill:#f2d99d}#loading-rack .shelf,#loading-rack .upright{fill:none;stroke:var(--ink);stroke-width:1.5}
+#rack-count{display:block;font:650 clamp(1.25rem,4vw,2rem)/1.1 system-ui;font-variant-numeric:tabular-nums}
+#rack-period{font-weight:650}#rack-date{font-variant-numeric:tabular-nums}
 </style>
 <main><small>Synthetic instrument · Belt B-01</small><h1>Conveyor speed</h1>
 <p>Inspect a speed signal and the time its sensor last reported.</p>
@@ -25,6 +36,17 @@ select,button{font:inherit;color:var(--ink);background:var(--panel);border:1px s
 </svg><figcaption><span id="summary" role="status"></span><br><small id="evidence"></small></figcaption></figure>
 <h2>Speed over sample time</h2><svg id="trend" viewBox="0 0 430 140" role="img" aria-label="Synthetic speed observations in metres per second, with missing intervals left open"></svg>
 <details><summary>Read the observation table</summary><table><thead><tr><th>Scenario second</th><th>Speed (m/s)</th></tr></thead><tbody id="rows"></tbody></table></details>
+<details id="transfer-stock"><summary>Inspect the loading rack</summary>
+<p>This separate 14-day model starts with an empty rack. Four crates arrive each morning. A truck collects after they arrive. Choose a pickup schedule and inspect the stock left at close.</p>
+<label for="pickup-plan">Pickup schedule</label>
+<select id="pickup-plan"><option value="matched">4 crates daily · 48 spaces</option><option value="slow" selected>1 crate daily · 48 spaces</option><option value="missed">Days 2 and 3 missed · 8 spaces</option></select>
+<figure><div class="rack-face"><svg id="loading-rack" viewBox="0 12 290 163" role="img" aria-label="Closing rack stock"></svg>
+<div><strong id="rack-count"></strong><small>positions occupied</small></div></div>
+<figcaption><label for="pickup-day">Closing stock · <span id="rack-date"></span></label>
+<input id="pickup-day" type="range" min="1" max="14" value="14" step="1">
+<div id="rack-day" role="status"></div></figcaption></figure>
+<p id="rack-period" aria-live="polite"></p></details>
+<script type="module" src="./loading-view.mjs"></script>
 </main><script type="module">
 import {beltFrame,trendSegments} from './motion.mjs';
 const samples={running:{time:30,speedMps:1},lost:{time:15,speedMps:1},stopped:{time:30,speedMps:0},missing:null,fast:{time:30,speedMps:3}};

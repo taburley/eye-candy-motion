@@ -21,7 +21,7 @@ Use perspective and material detail where they clarify construction, light or de
 
 For missing periods in a trend, break the trace. Retain the time axis so gaps keep their duration. For a matrix, put the unit of comparison and release or configuration in the detail. Use evidence at the cell level and give unknown its own status. [Review exercises and source practice](references/review.md)
 
-For a working construction example, inspect the [dimensional pump cutaway](assets/pump-cutaway/index.html). For fixed headers, shared evidence links, missing grade data, and a one-unit geometry challenge, use the [inspection patterns](references/inspection-patterns.md).
+For a working construction example, inspect the [dimensional pump cutaway](assets/pump-cutaway/index.html). For fixed headers, shared evidence links, missing grade data, a one-unit geometry challenge, and a loading rack whose empty spaces can conceal a growing backlog, use the [inspection patterns](references/inspection-patterns.md).
 
 ## Verify the result in use
 
