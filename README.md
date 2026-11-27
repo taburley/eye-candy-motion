@@ -2,7 +2,13 @@
 
 A portable Codex skill for building data-driven graphics people can inspect. It covers interface motion, instrument and chart semantics, camera behavior, evidence comparisons and narrow-screen interaction.
 
-## Install from a checkout
+## Install
+
+Ask Codex: `Use $skill-installer to install skills/eye-candy-motion from https://github.com/taburley/eye-candy-motion.` Start a new session to discover the skill. If your setup doesn’t include the installer, clone the repository and install a project-local copy.
+
+```sh
+git clone https://github.com/taburley/eye-candy-motion.git
+```
 
 Copy the directory [skills/eye-candy-motion](skills/eye-candy-motion) into the target project's `.agents/skills/` directory. The resulting path is `.agents/skills/eye-candy-motion/SKILL.md`. If a skill of the same name already exists there, compare the two before replacing it. The repository folder itself can stay outside the consuming project's version history.
 
@@ -14,8 +20,8 @@ From this checkout, run `python -m http.server 8000 --bind 127.0.0.1` and open [
 
 Run `node --test tests/motion.test.mjs` for the dependency-free checks. They cover observation age, zero, unknown input, motion preferences, saturation and breaks in a trend.
 
-## Public use
+## License
 
-The owner must choose and add a license before offering this repository as open source. A public repository and a public-domain dedication grant different permissions. If you add a font, model, texture or dataset, record its source, license and any required attribution alongside it.
+The skill, example and tests are available under the [MIT License](LICENSE). The installable skill directory also includes the copyright and permission notice. If you add a font, model, texture or dataset, record its source, license and any required attribution alongside it.
 
 See the [skill](skills/eye-candy-motion/SKILL.md) and the [review exercises](skills/eye-candy-motion/references/review.md).
