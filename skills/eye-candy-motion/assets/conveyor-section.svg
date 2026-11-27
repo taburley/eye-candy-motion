@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 245" role="img" aria-labelledby="title desc">
+<title id="title">Synthetic conveyor belt and drive</title><desc id="desc">Axonometric view of a belt, drive pulley, intermediate rollers and supporting frame. The upper belt travels toward the drive end.</desc>
+<defs>
+ <linearGradient id="deck" x2=".3" y2="1"><stop stop-color="#638582"/><stop offset=".45" stop-color="#465d60"/><stop offset="1" stop-color="#293e45"/></linearGradient>
+ <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#a3b3b5"/><stop offset=".22" stop-color="#627b85"/><stop offset="1" stop-color="#283d47"/></linearGradient>
+ <linearGradient id="roller" x2=".8" y2="1"><stop stop-color="#dae0da"/><stop offset=".35" stop-color="#7c969b"/><stop offset=".72" stop-color="#344c55"/><stop offset="1" stop-color="#adc2bb"/></linearGradient>
+ <linearGradient id="motor" x2="0" y2="1"><stop stop-color="#e9c28d"/><stop offset=".42" stop-color="#b78c59"/><stop offset="1" stop-color="#594738"/></linearGradient>
+ <pattern id="grid" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 18 36 0M18 18 0 9m36 0L18 0" fill="none" stroke="#28505a" opacity=".45" stroke-width=".65"/></pattern>
+ <symbol id="support" overflow="visible"><path d="M0 0v53l9 1V1m60-32v52l7-4v-49" fill="url(#beam)" stroke="#263f4b"/><path d="m4 37 59-56M6 5l48 2" fill="none" stroke="#83979b" stroke-width="4"/><path d="m-6 55 14 2 11-5-15-2z" fill="#94a6a4"/></symbol>
+ <symbol id="wheel" overflow="visible"><circle r="13" fill="url(#roller)" stroke="#182a32" stroke-width="2"/><circle r="8" stroke="#adc1bd" fill="#4a656c"/><circle r="3" fill="#cee1d9"/></symbol>
+</defs>
+<rect width="740" height="245" rx="12" fill="#14242e"/><path d="M0 173 336 8h404v237H0z" fill="url(#grid)"/>
+<path d="m59 205 465 7 152-75-475-7z" fill="#0b1a22" opacity=".8"/>
+<g transform="translate(0 9)">
+ <use href="#support" x="113" y="130"/><use href="#support" x="317" y="131"/><use href="#support" x="536" y="132"/>
+ <path d="m89 116 85-43h453v15l-84 43z" fill="url(#beam)" stroke="#9cadaa" stroke-width="1.6"/>
+ <path d="M91 120h453v13H91z" fill="url(#beam)"/>
+ <path d="m94 105 82-43h441l-76 43z" fill="url(#deck)" stroke="#a2b3ae" stroke-width="1.7"/>
+ <path d="M91 105h451q18 0 18 14t-18 14H91q-18 0-18-14t18-14z" fill="#253c43" stroke="#849999" stroke-width="2"/>
+ <g fill="none" stroke="#7b9794" stroke-width="2" opacity=".58"><path d="m138 104 83-42m12 42 83-42m12 42 83-42m12 42 83-42m12 42 83-42"/></g>
+ <g><use href="#wheel" x="91" y="119"/><use href="#wheel" x="542" y="119"/></g>
+ <g fill="#526d72" stroke="#8ca39e"><circle cx="166" cy="119" r="7"/><circle cx="240" cy="119" r="7"/><circle cx="315" cy="119" r="7"/><circle cx="390" cy="119" r="7"/><circle cx="465" cy="119" r="7"/></g>
+ <path d="M94 136h441v7H94z" fill="url(#beam)"/>
+ <path d="m551 119 22-10 17 2-23 12z" fill="#a2ada8"/>
+ <g transform="translate(568 101)"><path d="m4 11 21-11h34l-21 12z" fill="#d0ac7c"/><path d="M4 11h34v27H4z" fill="url(#motor)"/><path d="m38 11 21-11v26L38 38z" fill="#765c42"/><g stroke="#715340" stroke-width="2"><path d="M9 14v20m5-20v20m5-20v20m5-20v20m5-20v20m5-20v20"/></g><path d="M0 40h40l17-8" fill="none" stroke="#a2b4b3" stroke-width="4"/></g>
+</g>
+<g font-family="system-ui,sans-serif" font-size="14" fill="#e3edee"><text x="48" y="56">Feed end</text><text x="600" y="64">Drive end</text></g>
+<g fill="none" stroke="#a7bcbf"><path d="M84 62v12l30 22m502-27v13l-20 18"/></g>
+</svg>

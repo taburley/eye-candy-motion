@@ -10,7 +10,7 @@ small{font-size:.86rem}figure{margin:1.3rem 0;padding:1rem;background:var(--pane
 svg{width:100%;display:block;color:var(--ink)}svg text{fill:currentColor;font:12px system-ui}figcaption{margin-top:.5rem}
 select,button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.4rem;min-height:44px;padding:.35rem .7rem}
 .controls{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-#tread{stroke-dasharray:4 12}#tread.moving{animation:convey var(--step) linear infinite}@keyframes convey{to{stroke-dashoffset:-16}}
+#tread{stroke-dasharray:4 12}.rig{background:#14242e;border-radius:.65rem}figcaption{padding:.35rem .2rem}#trend{background:var(--panel);border:1px solid var(--line);border-radius:.6rem}#evidence{display:inline-block;margin-top:.15rem}#summary{font-size:1.2rem}#tread.moving{animation:convey var(--step) linear infinite}@keyframes convey{to{stroke-dashoffset:-16}}
 @media(prefers-reduced-motion:reduce){#tread.moving{animation:none}}
 #summary{font-weight:650}td,th{text-align:left;padding:.35rem .7rem;border-bottom:1px solid var(--line)}details summary{cursor:pointer}
 </style>
@@ -19,12 +19,9 @@ select,button{font:inherit;color:var(--ink);background:var(--panel);border:1px s
 <div class="controls"><label for="sample">Condition</label><select id="sample">
 <option value="running">Running</option><option value="lost">Signal lost</option><option value="stopped">Stopped</option><option value="missing">No sample</option><option value="fast">Above display range</option></select>
 <button type="button" id="pause" aria-pressed="false">Pause motion</button></div>
-<figure><svg viewBox="0 0 430 112" role="img" aria-label="Belt conveyor with drive at right and forward direction to the right">
-<path d="M58 73v21m306-21v21" stroke="currentColor" stroke-width="5"/>
-<rect x="23" y="35" width="385" height="42" rx="21" fill="var(--band)" stroke="currentColor" stroke-width="2"/>
-<circle cx="46" cy="56" r="13" fill="var(--panel)" stroke="currentColor" stroke-width="2"/><circle cx="385" cy="56" r="13" fill="var(--panel)" stroke="currentColor" stroke-width="2"/>
-<path id="tread" d="M63 42h302" stroke="var(--accent)" stroke-width="6" fill="none"/>
-<text x="25" y="20">Feed end</text><text x="355" y="20">Drive end</text>
+<figure><svg class="rig" viewBox="0 0 740 245" role="img" aria-label="Synthetic conveyor. Belt deck leads from the feed pulley at left to the drive motor at right.">
+<image href="./conveyor-section.svg" x="0" y="0" width="740" height="245"/>
+<path id="tread" d="M145 99h395" stroke="#a0f4d5" stroke-width="4" fill="none" stroke-linecap="round"/>
 </svg><figcaption><span id="summary" role="status"></span><br><small id="evidence"></small></figcaption></figure>
 <h2>Speed over sample time</h2><svg id="trend" viewBox="0 0 430 140" role="img" aria-label="Synthetic speed observations in metres per second, with missing intervals left open"></svg>
 <details><summary>Read the observation table</summary><table><thead><tr><th>Scenario second</th><th>Speed (m/s)</th></tr></thead><tbody id="rows"></tbody></table></details>
@@ -44,7 +41,7 @@ function render(){
   document.querySelector('#evidence').textContent='Scenario clock 30 s · '+(record?'Observation at '+record.time+' s':'No observation supplied')+' · Motion scale 0–2 m/s';
   const data=[...history];
   if(record?.time===30)data.push(record);
-  const x=t=>45+t*12,y=v=>110-v*29;
+  const x=t=>45+t*12,y=v=>110-v*30;
   const traces=trendSegments(data,5).map(seg=>'<polyline fill="none" stroke="var(--accent)" stroke-width="3" points="'+seg.map(r=>x(r.time)+','+y(r.speedMps)).join(' ')+'"/>').join('');
   const dots=data.map(r=>'<circle cx="'+x(r.time)+'" cy="'+y(r.speedMps)+'" r="3.3" fill="var(--accent)"/>').join('');
   document.querySelector('#trend').innerHTML='<path d="M45 20v90h360" fill="none" stroke="currentColor"/><text x="4" y="24">3 m/s</text><text x="10" y="114">0</text><text x="40" y="132">0 s</text><text x="377" y="132">30 s</text>'+traces+dots;

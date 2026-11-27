@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>Centrifugal pump · Cutaway reference</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./pump.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head><body><main>
+<header class="mast"><span class="rig-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M18 4c6 .4 11 5.8 10.1 12.7S21 28.7 14.6 27.2 4 20.5 5.1 14.8 12 6.6 16.6 8.2s6.1 6.2 4.3 9.6-5.6 4.4-8.2 2.4-2.9-5-.6-6.4"/><path d="M18 4h10v-2"/></svg></span><span>Equipment reference</span><span class="topdivide">/</span><span class="muted">Rotating machinery</span>
+<button id="theme" type="button" title="Switch appearance">Dark view</button></header>
+<div class="heading"><div><h1>Centrifugal pump</h1><p>Horizontal end-suction assembly · synthetic dimensional study</p></div></div>
+<div class="workspace"><section class="drawing" aria-label="Pump model">
+<div class="toolrow"><div class="mode" aria-label="Assembly representation"><button data-view="assembled" aria-pressed="false">Assembled</button><button data-view="cutaway" aria-pressed="true">Cutaway</button><button data-view="exploded" aria-pressed="false">Exploded</button></div>
+<label class="camera"><span>Camera</span><select id="camera"><option value="oblique">Oblique</option><option value="front">Suction end</option><option value="plan">Plan</option></select></label></div>
+<div class="viewport" id="viewport"><canvas id="cutaway-canvas" tabindex="0" aria-label="Three-dimensional pump. Drag or use arrow keys to orbit. Plus and minus zoom. Select a component in the labeled parts menu."></canvas>
+<div class="axis-tag"><span aria-hidden="true">⌖</span> <span id="view-label">Cutaway</span> <span class="sep">/</span> mm</div>
+<div class="pin" id="pin" hidden><i></i><span id="pin-label"></span></div>
+<output class="feedback" id="canvas-note" hidden></output>
+<div class="bottom-tools"><span>Drag to orbit · scroll to zoom</span><button id="reset" type="button">Reset camera</button></div></div>
+<div class="drivebar"><div><span class="label">Drive feedback</span><strong id="drive-state">Running</strong></div>
+<label class="sample"><span class="label">Observation</span><select id="drive"><option value="running">Running sample</option><option value="stopped">Stopped sample</option><option value="stale">Stale sample</option><option value="unknown">No sample</option></select></label>
+<div class="reading"><span class="label">Shaft speed</span><strong id="rpm">1,450 rpm</strong></div><button id="motion" type="button">Pause motion</button></div>
+</section>
+<aside class="inspector" aria-label="Part inspector"><div class="inspector-head"><span class="label">Inspect component</span><select id="part" aria-label="Select component"></select></div>
+<svg id="part-section" viewBox="0 0 270 134" role="img" aria-labelledby="detail-drawing-title"><title id="detail-drawing-title">Component detail</title><g id="section-content"></g></svg>
+<h2 id="part-title">Impeller</h2><p id="part-description"></p>
+<dl class="spec"><div><dt id="measure-label">Backplate diameter</dt><dd id="dimensions">Ø 280 mm</dd></div><div><dt>Material</dt><dd id="material"></dd></div></dl>
+<p id="part-note"></p><details><summary>Geometry and observation basis</summary><p>Original illustrative assembly in millimetres. Port and shaft centerlines, part dimensions and assembly offsets share one model. Exploded offsets are display distances. Materials are illustrative finishes.</p><p id="sample-age"></p><p>Shaft animation uses a slowed, illustrative speed. A stopped, stale or unavailable sample shows a still rotor. The example runs locally and starts with synthetic data.</p><a href="../../references/pump-construction.md">Pump construction references</a> · <a href="./NOTICE.md">Rendering library and license</a></details>
+</aside></div></main><script type="module" src="./app.mjs"></script></body></html>

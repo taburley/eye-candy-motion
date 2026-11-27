@@ -1,27 +1,61 @@
 # Eye Candy Motion
 
-A portable Codex skill for building data-driven graphics people can inspect. It covers interface motion, instrument and chart semantics, camera behavior, evidence comparisons and narrow-screen interaction.
+A Codex skill for building cinematic interfaces whose geometry, motion and readouts agree. Install it in a project, give it an object and an interaction, and use the included examples to check the result.
+
+[Open the interactive gallery](https://taburley.github.io/eye-candy-motion/)
+
+[![Sectioned centrifugal pump and its drive assembly](docs/pump-preview.png)](https://taburley.github.io/eye-candy-motion/skills/eye-candy-motion/assets/pump-cutaway/)
+
+| Try it | What to inspect |
+| --- | --- |
+| [Centrifugal pump](https://taburley.github.io/eye-candy-motion/skills/eye-candy-motion/assets/pump-cutaway/) | Switch from cutaway to exploded, select the impeller and orbit the assembly. Change the drive observation to stale. Inspect the last reading and the stationary rotor. |
+| [Conveyor signal lab](https://taburley.github.io/eye-candy-motion/skills/eye-candy-motion/assets/conveyor.html) | Compare a stopped belt, a lost sensor and a speed above the display range. Read the observation table to check what the trend actually draws. |
+
+Both examples use synthetic observations and serve their assets locally. The pump is an illustrative dimensional assembly. Its slowed rotor shows feedback state. Hydraulic performance and manufacturer dimensions are outside the example’s scope.
 
 ## Install
 
-Ask Codex: `Use $skill-installer to install skills/eye-candy-motion from https://github.com/taburley/eye-candy-motion.` Start a new session to discover the skill. If your setup doesn’t include the installer, clone the repository and install a project-local copy.
+Give Codex this instruction, then open a new session.
 
-```sh
-git clone https://github.com/taburley/eye-candy-motion.git
+```text
+Use $skill-installer to install skills/eye-candy-motion from https://github.com/taburley/eye-candy-motion.
 ```
 
-Copy the directory [skills/eye-candy-motion](skills/eye-candy-motion) into the target project's `.agents/skills/` directory. The resulting path is `.agents/skills/eye-candy-motion/SKILL.md`. If a skill of the same name already exists there, compare the two before replacing it. The repository folder itself can stay outside the consuming project's version history.
+For a project-local installation, copy [skills/eye-candy-motion](skills/eye-candy-motion) into the project's `.agents/skills/` directory. The resulting path is `.agents/skills/eye-candy-motion/SKILL.md`. Each installation includes both working examples, the renderer, reusable helpers and the review guides.
 
-For example, ask Codex to “Use $eye-candy-motion to show how an instrument reading changes the conveyor speed cue. Let me inspect the last reading when the sensor stops reporting.” Each installed copy includes the example and technical references.
+## Use it on your own project
 
-## Try the example
+```text
+Use $eye-candy-motion on our fleet playback screen. A dispatcher needs to select
+a vehicle and see where its last position came from. Use our existing route
+geometry, timestamps and components. Keep the selected vehicle in view when
+opening the inspector. Show me what happens when the second GPS fix is missing,
+with reduced motion enabled and on a phone.
+```
 
-From this checkout, run `python -m http.server 8000 --bind 127.0.0.1` and open [the conveyor example](http://127.0.0.1:8000/skills/eye-candy-motion/assets/conveyor.html). It uses synthetic messages and local files. Select **Signal lost**, then **Stopped**, and compare the indicator, clock, motion and trend. The drawing reports belt speed in metres per second. Its speed cue saturates at the top of the display range.
+Supply a representative record, one missing or disputed input, and the action your user needs to take. The [skill instructions](skills/eye-candy-motion/SKILL.md) connect those inputs to the scene. The [art direction guide](skills/eye-candy-motion/references/art-direction.md) walks through silhouette, lighting, camera and interaction. The [inspection patterns](skills/eye-candy-motion/references/inspection-patterns.md) cover sticky columns, shareable evidence, dimensioned sections and explicit gaps.
 
-Run `node --test tests/motion.test.mjs` for the dependency-free checks. They cover observation age, zero, unknown input, motion preferences, saturation and breaks in a trend.
+## Run and verify locally
 
-## License
+From the repository root, start a local server and open [the gallery on localhost](http://127.0.0.1:8000/).
 
-The skill, example and tests are available under the [MIT License](LICENSE). The installable skill directory also includes the copyright and permission notice. If you add a font, model, texture or dataset, record its source, license and any required attribution alongside it.
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-See the [skill](skills/eye-candy-motion/SKILL.md) and the [review exercises](skills/eye-candy-motion/references/review.md).
+Run the model and geometry tests with Node.js 22 or later. The browser test installs the skill into a temporary project, serves that copy locally, exercises its controls and checks for external requests.
+
+```sh
+node --test
+python -m pip install playwright==1.62.0
+python -m playwright install chromium
+python tests/browser_smoke.py
+```
+
+The [CI workflow](.github/workflows/verify.yml) runs these checks on pushes and pull requests. The [review exercises](skills/eye-candy-motion/references/review.md) cover the parts that need a human eye, including camera framing and the physical interpretation of the drawing.
+
+## Contribute
+
+A useful contribution starts with a reproducible visual problem. Include the input, the expected visible change and a still frame or test that demonstrates the difference. For a new subject, describe one construction or measurement detail that a domain expert can check. Include the source and redistribution terms for any imported model, texture, font or code.
+
+The original skill, examples and checks are released under [MIT](LICENSE). The bundled Three.js files retain their own [MIT notice and pinned upstream provenance](skills/eye-candy-motion/assets/pump-cutaway/NOTICE.md).
