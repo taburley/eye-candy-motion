@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conveyor instrument study</title>
+<style>
+:root{color-scheme:light dark;--paper:#eff2ec;--ink:#102c2a;--line:#b8c9c1;--panel:#fff;--accent:#13756e;--band:#c5e0d9}
+@media(prefers-color-scheme:dark){:root{--paper:#11201e;--ink:#e1f1e8;--line:#47615a;--panel:#192c29;--accent:#8addcd;--band:#354c44}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}main{width:min(100% - 2.5rem,45rem);margin:7vh auto}
+h1{font-size:clamp(2.2rem,6vw,3.5rem);line-height:1.08;letter-spacing:-.035em;margin:.4rem 0}h2{font-size:1.1rem}
+small{font-size:.86rem}figure{margin:1.3rem 0;padding:1rem;background:var(--panel);border:1px solid var(--line);border-radius:1rem}
+svg{width:100%;display:block;color:var(--ink)}svg text{fill:currentColor;font:12px system-ui}figcaption{margin-top:.5rem}
+select,button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.4rem;min-height:44px;padding:.35rem .7rem}
+.controls{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#tread{stroke-dasharray:4 12}#tread.moving{animation:convey var(--step) linear infinite}@keyframes convey{to{stroke-dashoffset:-16}}
+@media(prefers-reduced-motion:reduce){#tread.moving{animation:none}}
+#summary{font-weight:650}td,th{text-align:left;padding:.35rem .7rem;border-bottom:1px solid var(--line)}details summary{cursor:pointer}
+</style>
+<main><small>Synthetic instrument · Belt B-01</small><h1>Conveyor speed</h1>
+<p>Inspect a speed signal and the time its sensor last reported.</p>
+<div class="controls"><label for="sample">Condition</label><select id="sample">
+<option value="running">Running</option><option value="lost">Signal lost</option><option value="stopped">Stopped</option><option value="missing">No sample</option><option value="fast">Above display range</option></select>
+<button type="button" id="pause" aria-pressed="false">Pause motion</button></div>
+<figure><svg viewBox="0 0 430 112" role="img" aria-label="Belt conveyor with drive at right and forward direction to the right">
+<path d="M58 73v21m306-21v21" stroke="currentColor" stroke-width="5"/>
+<rect x="23" y="35" width="385" height="42" rx="21" fill="var(--band)" stroke="currentColor" stroke-width="2"/>
+<circle cx="46" cy="56" r="13" fill="var(--panel)" stroke="currentColor" stroke-width="2"/><circle cx="385" cy="56" r="13" fill="var(--panel)" stroke="currentColor" stroke-width="2"/>
+<path id="tread" d="M63 42h302" stroke="var(--accent)" stroke-width="6" fill="none"/>
+<text x="25" y="20">Feed end</text><text x="355" y="20">Drive end</text>
+</svg><figcaption><span id="summary" role="status"></span><br><small id="evidence"></small></figcaption></figure>
+<h2>Speed over sample time</h2><svg id="trend" viewBox="0 0 430 140" role="img" aria-label="Synthetic speed observations in metres per second, with missing intervals left open"></svg>
+<details><summary>Read the observation table</summary><table><thead><tr><th>Scenario second</th><th>Speed (m/s)</th></tr></thead><tbody id="rows"></tbody></table></details>
+</main><script type="module">
+import {beltFrame,trendSegments} from './motion.mjs';
+const samples={running:{time:30,speedMps:1},lost:{time:15,speedMps:1},stopped:{time:30,speedMps:0},missing:null,fast:{time:30,speedMps:3}};
+const history=[{time:0,speedMps:.5},{time:5,speedMps:.75},{time:10,speedMps:1},{time:15,speedMps:1}];
+const select=document.querySelector('#sample'),pause=document.querySelector('#pause'),media=matchMedia('(prefers-reduced-motion:reduce)');
+const labels={running:'Running',stale:'Signal stale',stopped:'Stopped',unavailable:'Speed unavailable'};
+function render(){
+  const record=samples[select.value];
+  const frame=beltFrame(record,30,{paused:document.hidden||pause.getAttribute('aria-pressed')==='true',reducedMotion:media.matches});
+  const tread=document.querySelector('#tread');
+  tread.classList.toggle('moving',frame.animate);
+  tread.style.setProperty('--step',frame.visualFraction>0?(0.34/frame.visualFraction)+'s':'1s');
+  document.querySelector('#summary').textContent=labels[frame.state]+(frame.speedMps===null?'':' · '+(frame.state==='stale'?'last reading ':'')+frame.speedMps+' m/s');
+  document.querySelector('#evidence').textContent='Scenario clock 30 s · '+(record?'Observation at '+record.time+' s':'No observation supplied')+' · Motion scale 0–2 m/s';
+  const data=[...history];
+  if(record?.time===30)data.push(record);
+  const x=t=>45+t*12,y=v=>110-v*29;
+  const traces=trendSegments(data,5).map(seg=>'<polyline fill="none" stroke="var(--accent)" stroke-width="3" points="'+seg.map(r=>x(r.time)+','+y(r.speedMps)).join(' ')+'"/>').join('');
+  const dots=data.map(r=>'<circle cx="'+x(r.time)+'" cy="'+y(r.speedMps)+'" r="3.3" fill="var(--accent)"/>').join('');
+  document.querySelector('#trend').innerHTML='<path d="M45 20v90h360" fill="none" stroke="currentColor"/><text x="4" y="24">3 m/s</text><text x="10" y="114">0</text><text x="40" y="132">0 s</text><text x="377" y="132">30 s</text>'+traces+dots;
+  document.querySelector('#rows').innerHTML=data.map(r=>'<tr><td>'+r.time+'</td><td>'+r.speedMps+'</td></tr>').join('')+(record?.time===30?'':'<tr><td>30</td><td>No new sample</td></tr>');
+}
+select.addEventListener('change',render);media.addEventListener('change',render);document.addEventListener('visibilitychange',render);
+pause.addEventListener('click',()=>{const next=pause.getAttribute('aria-pressed')!=='true';pause.setAttribute('aria-pressed',String(next));pause.textContent=next?'Resume motion':'Pause motion';render()});
+render();
+</script></html>

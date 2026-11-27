@@ -1,0 +1,4 @@
+interface:
+  display_name: "Eye Candy Motion"
+  short_description: "Create inspectable motion graphics and evidence views"
+  default_prompt: "Use $eye-candy-motion to build a data-driven scene whose status I can inspect."
